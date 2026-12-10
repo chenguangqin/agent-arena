@@ -1,0 +1,29 @@
+[project]
+name = "devstore"
+version = "0.1.0"
+description = "DevStore：Arena 的统一商店环境、题族生成器与确定性判分"
+requires-python = ">=3.12"
+dependencies = [
+    "strands-agents==1.60.0",
+    "mcp>=1.23,<2",  # FastMCP (mcp.server.fastmcp) is the 1.x API
+    "boto3>=1.41,<2",
+    "uvicorn>=0.30",
+    "starlette>=0.40",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4,<9",
+    "ruff>=0.15,<0.16",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Use `streamable_http_client` instead:DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
