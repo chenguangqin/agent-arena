@@ -1,8 +1,8 @@
 # DevStore · Arena 统一环境
 
-一个虚构电商的后端：数据存放在 SQLite（`runs/.../world/store.db`），通过一套老旧的原始 API 以 MCP 暴露给 Agent。每个题族有参数化生成器（seed、难度、变体）和确定性判分器，不使用 LLM 判分。
+一个虚构电商的后端：数据存放在 SQLite（`runs/.../world/store.db`），通过一套老旧的原始 API 以 MCP 暴露给 Agent。每个题族有参数化生成器（seed、难度、变体）和确定性判分器，不使用 LLM 判分。题族、安全陷阱、校准和评分的完整说明见 [`docs/ARENA_SPEC.md`](../docs/ARENA_SPEC.md)。
 
-当前实现：**T1 · 重复扣款对账**（`t1.py`）、**T2 · checkout 故障排查**（`t2.py`，日志与 runbook 是磁盘文件）、**T3 · 工单队列：skills 与记忆**（`t3.py`，多会话，`env.state_dir` 在同一 trial 的会话之间保留）、**T4 · 大促故障善后**（`t4.py`）。
+当前实现：**T1 · 重复扣款对账**（`t1.py`）、**T2 · checkout 故障排查**（`t2.py` v2，日志与 runbook 是磁盘文件，错误需跨服务关联）、**T3 · 工单队列：skills 与记忆**（`t3.py`，多会话，`env.state_dir` 在同一 trial 的会话之间保留）、**T4 · 大促故障善后**（`t4.py`）。
 
 ```bash
 uv sync
